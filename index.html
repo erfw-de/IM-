@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>轻聊 LiteChat —— 你的桌面专属社交新体验</title>
-<meta name="description" content="轻聊 LiteChat 是一款基于 Electron + Java 25 的桌面端即时通讯软件，轻量、流畅、可玩性强。支持单聊、群聊、图片文件传输、内置浏览器与小游戏。" />
+<title>轻聊 LiteChat —— 你的桌面 & 手机专属社交新体验</title>
+<meta name="description" content="轻聊 LiteChat 1.0 内测版，基于 Electron + Java 25 的桌面端 + 手机版即时通讯软件，支持文字、图片文件发送、好友管理、小工具、小游戏、举报。轻量、流畅、可玩性强。" />
 <style>
   :root{
     --bg:#0b0f17;
@@ -57,6 +57,7 @@
   .btn-primary:hover{filter:brightness(1.08)}
   .btn-ghost{border-color:var(--line);color:var(--text)}
   .btn-ghost:hover{border-color:var(--brand)}
+  .btn-lg{padding:13px 24px;font-size:15px}
 
   /* Hero */
   .hero{padding:88px 0 64px;text-align:center}
@@ -95,12 +96,15 @@
   }
 
   /* Download */
-  .download-box{
+  .download-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .download-card{
     background:linear-gradient(135deg,rgba(79,140,255,.12),rgba(123,92,255,.10));
-    border:1px solid var(--line);border-radius:20px;padding:32px;
-    display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;
+    border:1px solid var(--line);border-radius:20px;padding:28px;
+    display:flex;flex-direction:column;gap:16px;
   }
-  .download-box .ver{color:var(--muted);font-size:13px;margin-top:6px}
+  .download-card .plat{font-size:13px;color:var(--muted)}
+  .download-card .name{font-size:19px;font-weight:600}
+  .download-card .ver{color:var(--muted);font-size:13px;margin-top:2px}
   .steps{counter-reset:s;margin-top:28px}
   .step{
     position:relative;padding:14px 0 14px 44px;border-bottom:1px dashed var(--line);
@@ -115,10 +119,7 @@
   }
   .step b{display:block;margin-bottom:2px}
   .step span{color:var(--muted);font-size:14px}
-  pre{
-    background:#0d1220;border:1px solid var(--line);border-radius:12px;
-    padding:14px 16px;overflow:auto;font-size:13px;color:#c8d3e6;
-  }
+  code{background:var(--bg-soft);padding:1px 6px;border-radius:5px;border:1px solid var(--line);font-size:13px}
 
   /* Table */
   table{width:100%;border-collapse:collapse;font-size:14px}
@@ -126,6 +127,7 @@
   th{color:var(--muted);font-weight:600;background:var(--bg-soft)}
   td:first-child{white-space:nowrap;color:var(--text)}
   .tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;border:1px solid var(--line);color:var(--muted)}
+  .tag.done{color:var(--ok);border-color:rgba(55,211,155,.35)}
   .tag.soon{color:var(--warn);border-color:rgba(255,180,84,.35)}
   .tag.todo{color:var(--muted)}
 
@@ -141,7 +143,7 @@
 
   @media (max-width:760px){
     h1{font-size:32px}
-    .g3,.g2{grid-template-columns:1fr}
+    .g3,.g2,.download-grid{grid-template-columns:1fr}
     .nav-links{display:none}
     .hero{padding:56px 0 40px}
   }
@@ -166,49 +168,50 @@
 <main class="wrap">
 
   <div class="hero">
-    <div class="badge"><span></span>内测中 · v0.x.x · 每周迭代</div>
+    <div class="badge"><span></span>内测中 · v1.0 · 开放 100 名内测名额</div>
     <h1>轻量级，不轻浮</h1>
     <p class="sub">
-      轻聊 LiteChat 是一款基于 Electron + Java 25 前后端分离架构的桌面端即时通讯软件。
-      不做大而全的臃肿应用，只专注轻量、流畅、可玩性强的聊天体验。
+      轻聊 LiteChat 是一款基于 Electron + Java 25 前后端分离架构的即时通讯软件，
+      提供 Windows 桌面版与手机版。不做大而全的臃肿应用，只专注轻量、流畅、可玩性强的聊天体验。
     </p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="#download">下载 Windows 版</a>
-      <a class="btn btn-ghost" href="https://github.com/erfw-de/IM-" target="_blank" rel="noopener">查看 GitHub 源码</a>
+      <a class="btn btn-primary btn-lg" href="#download">下载桌面版</a>
+      <a class="btn btn-primary btn-lg" href="#download">下载手机版</a>
+      <a class="btn btn-ghost btn-lg" href="https://github.com/erfw-de/IM-" target="_blank" rel="noopener">项目主页</a>
     </div>
     <div class="hero-meta">
-      当前仅支持 <code>Windows 7 / 10 / 11 (x64)</code> · 需自行安装 <code>Java 25</code>
+      桌面版支持 <code>Windows 7 / 10 / 11 (x64)</code> · 桌面版需自行安装 <code>Java 25</code> · 手机版见下方下载
     </div>
   </div>
 
   <section id="features">
-    <h2>能聊天，能玩，还能上网</h2>
-    <p class="sec-desc">一个桌面端社交工具该有的，我们都尽量给你塞进去了 —— 而且尽量不卡。</p>
+    <h2>能聊天，能玩，还能顺手办事</h2>
+    <p class="sec-desc">一个即时通讯工具该有的，我们都尽量给你塞进去了 —— 而且尽量不卡。</p>
 
     <div class="grid g3">
       <div class="card">
-        <h3><span class="ico">💬</span>即时通讯</h3>
-        <p>单聊一对一私密对话；群聊畅所欲言；自由建群、拉人进群；群主可设置群公告，重要信息全员可见。</p>
+        <h3><span class="ico">💬</span>文字消息</h3>
+        <p>一对一文字聊天，发送即时、稳定可靠，日常沟通够用就好。</p>
       </div>
       <div class="card">
-        <h3><span class="ico">📎</span>富媒体 &amp; 工具</h3>
-        <p>常见格式图片一键发送，各类文件直接传输；内置实用小工具，边聊边处理不用来回切窗口。</p>
+        <h3><span class="ico">📎</span>图片 &amp; 文件发送</h3>
+        <p>常见格式图片一键发送，各类文件直接传输，不用来回切工具。</p>
+      </div>
+      <div class="card">
+        <h3><span class="ico">👤</span>好友管理</h3>
+        <p>支持正常添加好友、删除好友，好友关系清清楚楚，想聊就聊。</p>
+      </div>
+      <div class="card">
+        <h3><span class="ico">🧰</span>小工具</h3>
+        <p>内置实用小工具，边聊边处理，不用来回切窗口。</p>
       </div>
       <div class="card">
         <h3><span class="ico">🎮</span>小游戏</h3>
-        <p>目前已上线 1 款小游戏，后续会持续添加。聊天累了，就地开一把。</p>
+        <p>聊天累了，就地开一把，后续会持续添加更多小游戏。</p>
       </div>
       <div class="card">
-        <h3><span class="ico">🌐</span>内置浏览器</h3>
-        <p>软件内直接上网，无需再开一个浏览器窗口。链接来了就地看。</p>
-      </div>
-      <div class="card">
-        <h3><span class="ico">🛡️</span>安全 &amp; 治理</h3>
-        <p>遇到违规用户可一键举报；账号被封禁后可提交申诉，由人工复核处理。</p>
-      </div>
-      <div class="card">
-        <h3><span class="ico">🔐</span>注册登录</h3>
-        <p>手机号 + 验证码即可注册。当前为内测阶段，验证码由系统自动生成，不会真实发送短信。</p>
+        <h3><span class="ico">🛡️</span>举报</h3>
+        <p>遇到违规用户可一键举报，由人工复核处理，维护聊天环境。</p>
       </div>
     </div>
   </section>
@@ -218,22 +221,23 @@
     <p class="sec-desc">前端 Electron 负责界面与体验，后端 Java 25 负责逻辑与状态，HTTP + WebSocket 打通实时通信。</p>
     <div class="grid g2">
       <div class="card">
-        <h3>🖥️ 前端 Electron</h3>
-        <p>UI 渲染 · 聊天界面 · 小游戏 · 内置浏览器 · 跨窗口管理 · 本地缓存<br />技术栈：Chromium + Node.js</p>
+        <h3>🖥️ 桌面前端 Electron</h3>
+        <p>UI 渲染 · 聊天界面 · 小游戏 · 小工具 · 本地缓存<br />技术栈：Chromium + Node.js</p>
       </div>
       <div class="card">
         <h3>⚙️ 后端 Java 25</h3>
-        <p>消息分发 · 群组管理 · 用户认证 · 举报审核 · 文件存储 · 业务逻辑<br />通信：HTTP REST + WebSocket 实时推送</p>
+        <p>消息分发 · 用户认证 · 好友关系 · 举报审核 · 文件存储<br />通信：HTTP REST + WebSocket 实时推送</p>
       </div>
     </div>
     <div class="card" style="margin-top:16px">
       <table>
         <tbody>
-          <tr><th>前端</th><td>Electron（Chromium + Node.js）</td></tr>
+          <tr><th>桌面端</th><td>Electron（Chromium + Node.js）</td></tr>
+          <tr><th>移动端</th><td>手机版 App（安装即用）</td></tr>
           <tr><th>后端</th><td>Java 25（最新 LTS 特性）</td></tr>
           <tr><th>通信</th><td>HTTP REST + WebSocket 实时推送</td></tr>
           <tr><th>存储</th><td>本地 + 服务端双层存储</td></tr>
-          <tr><th>运行平台</th><td>仅 Windows（x64）</td></tr>
+          <tr><th>桌面运行平台</th><td>Windows（x64）</td></tr>
         </tbody>
       </table>
     </div>
@@ -241,65 +245,104 @@
 
   <section id="download">
     <h2>下载 &amp; 安装</h2>
-    <p class="sec-desc">下载安装包后，按下面四步走，几分钟就能开聊。</p>
+    <p class="sec-desc">选你的平台，桌面版几分钟开聊，手机版装完即用。</p>
 
-    <div class="download-box">
-      <div>
-        <div style="font-size:18px;font-weight:600">LiteChat-Setup-1.0.0.exe</div>
-        <div class="ver">版本 v0.x.x（内测版） · Windows x64 · 约 xx MB</div>
+    <div class="download-grid">
+      <div class="download-card">
+        <div>
+          <div class="plat">🖥️ Windows 桌面版</div>
+          <div class="name">LiteChat-Setup-1.0.0.exe</div>
+          <div class="ver">v1.0（内测版） · Windows x64 · 需 Java 25</div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn btn-primary" href="https://github.com/erfw-de/IM-/releases" target="_blank" rel="noopener">前往下载</a>
+          <a class="btn btn-ghost" href="https://github.com/erfw-de/IM-" target="_blank" rel="noopener">GitHub</a>
+        </div>
       </div>
-      <div style="display:flex;gap:12px;flex-wrap:wrap">
-        <a class="btn btn-primary" href="https://pan.quark.cn/s/c8d7ccb63d14" target="_blank" rel="noopener">夸克网盘下载</a>
-        <a class="btn btn-ghost" href="https://github.com/erfw-de/IM-/releases" target="_blank" rel="noopener">GitHub Releases</a>
+
+      <div class="download-card">
+        <div>
+          <div class="plat">📱 手机版</div>
+          <div class="name">LiteChat 手机版 1.0</div>
+          <div class="ver">v1.0（内测版） · 安装即用，无需 Java 环境</div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn btn-primary" href="https://gitcode.com/ferfd/IM-chat/releases/LiteChat%E6%89%8B%E6%9C%BA%E7%89%881.0" target="_blank" rel="noopener">前往下载</a>
+          <a class="btn btn-ghost" href="https://gitcode.com/ferfd/IM-chat" target="_blank" rel="noopener">GitCode</a>
+        </div>
       </div>
     </div>
 
-    <div class="steps">
-      <div class="step">
-        <b>安装 Java 25 并配置环境变量</b>
-        <span>前往 Oracle 或 OpenJDK 下载 Java 25，安装后在命令行执行 <code>java -version</code>，能正确输出版本号即可。</span>
+    <div class="grid g2" style="margin-top:28px">
+      <div class="card">
+        <h3>🖥️ 桌面版安装步骤</h3>
+        <div class="steps">
+          <div class="step">
+            <b>安装 Java 25 并配置环境变量</b>
+            <span>下载 Java 25，安装后命令行执行 <code>java -version</code> 能输出版本号即可。</span>
+          </div>
+          <div class="step">
+            <b>下载 Windows 安装包</b>
+            <span>点击上方“前往下载”，获取 <code>LiteChat-Setup-1.0.0.exe</code>。</span>
+          </div>
+          <div class="step">
+            <b>启动后端服务（Java）</b>
+            <span>按安装包内 README 启动后端，前端客户端需后端在线才能登录聊天。</span>
+          </div>
+          <div class="step">
+            <b>打开客户端，注册登录</b>
+            <span>输入手机号，验证码由系统自动生成（内测阶段不真实发短信），登录即开聊。</span>
+          </div>
+        </div>
       </div>
-      <div class="step">
-        <b>下载轻聊安装包</b>
-        <span>点击上方“夸克网盘下载”，获取 <code>LiteChat-Setup-1.0.0.exe</code>。</span>
-      </div>
-      <div class="step">
-        <b>启动后端服务（Java）</b>
-        <span>按安装包内 README 的说明启动后端，前端客户端需要后端在线才能登录聊天。</span>
-      </div>
-      <div class="step">
-        <b>打开 Electron 客户端，注册登录</b>
-        <span>输入手机号，验证码由系统自动生成（内测阶段不真实发短信），登录即可开聊。</span>
+
+      <div class="card">
+        <h3>📱 手机版安装步骤</h3>
+        <div class="steps">
+          <div class="step">
+            <b>下载手机安装包</b>
+            <span>点击上方“前往下载”，在 GitCode Release 页面下载手机版安装包。</span>
+          </div>
+          <div class="step">
+            <b>安装到手机</b>
+            <span>下载完成后点击安装，按系统提示允许安装未知来源应用即可。</span>
+          </div>
+          <div class="step">
+            <b>注册登录，直接开聊</b>
+            <span>手机号注册，验证码系统自动生成；无需自行配置 Java 环境。</span>
+          </div>
+        </div>
       </div>
     </div>
 
     <div class="notice" style="margin-top:24px">
-      ⚠️ 当前为内测阶段，可能存在 Bug，建议配合反馈一起使用。安装包体积刻意保持精简，未内置 JRE，因此需要你自行安装 Java 25。
+      ⚠️ 当前为 1.0 内测阶段，开放 100 名名额，可能存在 Bug，建议配合反馈一起使用。桌面版安装包未内置 JRE，体积更小，但需你自行安装 Java 25；手机版无需 Java 环境。
     </div>
   </section>
 
   <section id="roadmap">
     <h2>未来规划</h2>
-    <p class="sec-desc">先把桌面端打磨好，再逐步扩到更多平台与能力。</p>
+    <p class="sec-desc">桌面 + 手机双端已就位，接下来继续打磨体验、扩展能力。</p>
     <div class="card">
       <table>
         <thead>
           <tr><th>阶段</th><th>功能</th><th>状态</th></tr>
         </thead>
         <tbody>
+          <tr><td>已上线</td><td>Windows 桌面版 / 手机版<br>文字、图片文件、好友管理、小工具、小游戏、举报</td><td><span class="tag done">✅ 已上线</span></td></tr>
           <tr><td>近期</td><td>语音通话 / 视频通话<br>频道功能（类似 Discord 频道）</td><td><span class="tag soon">🔜 规划中</span></td></tr>
-          <tr><td>中期</td><td>第三方开发者平台开放<br>macOS / Linux 客户端</td><td><span class="tag soon">🔜 规划中</span></td></tr>
-          <tr><td>远期</td><td>手机端 App（iOS / Android）<br>短信 SDK 接入</td><td><span class="tag todo">📋 待定</span></td></tr>
+          <tr><td>中期</td><td>第三方开发者平台开放<br>macOS / Linux 桌面客户端</td><td><span class="tag soon">🔜 规划中</span></td></tr>
+          <tr><td>远期</td><td>短信 SDK 接入<br>更多小游戏与内置工具</td><td><span class="tag todo">📋 待定</span></td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
   <section id="reward">
-    <h2>🎁 尝鲜福利</h2>
+    <h2>🎁 内测福利</h2>
     <p class="sec-desc">现在就来，你的建议会直接影响产品走向。</p>
     <div class="grid g3">
-      <div class="card"><h3>早期用户特权</h3><p>首批用户的反馈将直接进入需求池，决定下一个版本做什么。</p></div>
+      <div class="card"><h3>早期用户特权</h3><p>首批内测用户的反馈将直接进入需求池，决定下一个版本做什么。</p></div>
       <div class="card"><h3>有效建议 = 红包</h3><p>被采纳的功能建议、Bug 反馈、体验优化方案，均可获得红包奖励。</p></div>
       <div class="card"><h3>荣誉榜</h3><p>贡献突出的用户，将在软件内永久展示。</p></div>
     </div>
@@ -312,13 +355,14 @@
       <table>
         <thead><tr><th>项目</th><th>说明</th></tr></thead>
         <tbody>
-          <tr><td>操作系统</td><td>Windows 7 / 10 / 11（仅限 Windows，x64）</td></tr>
-          <tr><td>Java 环境</td><td>必须安装 Java 25 并配置环境变量</td></tr>
-          <tr><td>手机端</td><td>❌ 暂不支持，仅限电脑使用</td></tr>
+          <tr><td>桌面版系统</td><td>Windows 7 / 10 / 11（x64）</td></tr>
+          <tr><td>手机版</td><td>✅ 已上线，见上方下载</td></tr>
+          <tr><td>Java 环境</td><td>仅桌面版需要：安装 Java 25 并配置环境变量</td></tr>
           <tr><td>网络</td><td>需要互联网连接</td></tr>
           <tr><td>短信验证</td><td>验证码自动生成，无需真实手机接收（暂无预算接入短信 SDK）</td></tr>
-          <tr><td>小游戏数量</td><td>目前仅 1 款，后续持续添加</td></tr>
-          <tr><td>安装包体积</td><td>未内置 JRE，因此体积更小，但需你自行装 Java 25</td></tr>
+          <tr><td>小游戏数量</td><td>目前已上线，后续持续添加</td></tr>
+          <tr><td>安装包体积</td><td>桌面版未内置 JRE，体积更小，但需自行装 Java 25</td></tr>
+          <tr><td>开源情况</td><td>软件为闭源软件，不开放源代码</td></tr>
         </tbody>
       </table>
     </div>
